@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43cde6bd2cea6d241a5506b810e2ee3b, type: 3}
+  m_Name: New Projectile
+  m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  DodgeProjectilePrefab: {fileID: 5400872751395408952, guid: a056e698864e8b24f95eca70e541455a, type: 3}
+  ParryProjectilePrefab: {fileID: 6373957974180942872, guid: 3b2dbd7a7caa94e4fb4a5aa90ee947aa, type: 3}
+  NoneProjectilePrefab: {fileID: 394311027459786084, guid: 0b33b7946da36d54087933ba9274f9ef, type: 3}
+  CrossProjectilePrefab: {fileID: 5685609097458042953, guid: 6a8a35f5bfda84449bb3a6465240e33e, type: 3}
