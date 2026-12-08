@@ -13,6 +13,8 @@ public class BattleInstance : MonoBehaviour
         ICombatant firstCombatant,
         ICombatant secondCombatant,
         IAttack attack,
+        Transform firstPivot,
+        Transform secondPivot,
         Transform parent = null)
     {
         GameObject battleObject = new GameObject(nameof(BattleInstance));
@@ -22,16 +24,26 @@ public class BattleInstance : MonoBehaviour
         }
 
         BattleInstance battleInstance = battleObject.AddComponent<BattleInstance>();
-        battleInstance.Initialize(firstCombatant, secondCombatant, attack);
+        battleInstance.Initialize(firstCombatant, secondCombatant, attack, firstPivot, secondPivot);
         return battleInstance;
     }
 
-    private void Initialize(ICombatant firstCombatant, ICombatant secondCombatant, IAttack attack)
+    private void Initialize(
+        ICombatant firstCombatant,
+        ICombatant secondCombatant,
+        IAttack attack,
+        Transform firstPivot,
+        Transform secondPivot)
     {
         FirstCombatant = firstCombatant;
         SecondCombatant = secondCombatant;
         Attack = attack;
+        FirstPivot = firstPivot;
+        SecondPivot = secondPivot;
     }
+
+    private Transform FirstPivot { get; set; }
+    private Transform SecondPivot { get; set; }
 
     public void StartAttack()
     {
@@ -41,7 +53,7 @@ public class BattleInstance : MonoBehaviour
     public IEnumerator StartAttackCoroutine()
     {
         isBattleRunning = true;
-        Attack.StartAttack(FirstCombatant, SecondCombatant);
+        Attack.StartAttack(FirstCombatant, SecondCombatant, FirstPivot, SecondPivot);
         while (Attack.GetRunning())
         {
             yield return null;

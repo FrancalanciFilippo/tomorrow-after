@@ -18,7 +18,8 @@ public class Action
 
     [SerializeField, Range(0f, MaxTimelineTime - MinTravelDuration)] private float timeToShot;
     [SerializeField, Range(0f, MaxTimelineTime)] private float arrivalTime;
-    private float lateWindowDuration = 0.12f;
+    private float windowDuration = 0.12f;
+    private float lateWindowDuration = 0.05f;
     [SerializeField] private ProjectileType projectileType;
     [SerializeField] private int railIndex;
 
@@ -29,6 +30,7 @@ public class Action
     public float ArrivalTime => arrivalTime;
     public float Duration => arrivalTime - timeToShot;
     public float LateWindowDuration => lateWindowDuration;
+    public float WindowDuration => windowDuration;
     public ProjectileType ProjectileType => effectiveProjectileType;
     public ProjectileType ConfiguredProjectileType => projectileType;
     public int RailIndex => railIndex;
@@ -100,7 +102,7 @@ public class Action
         {
             elapsed += Time.deltaTime;
             projectileInstance.transform.position = rail.Evaluate(elapsed / travelDuration);
-            float windowOpenTime = Mathf.Max(0f, travelDuration - lateWindowDuration);
+            float windowOpenTime = Mathf.Max(0f, travelDuration - windowDuration);
             if (elapsed >= windowOpenTime && !WindowIsOpen)
             {
                 WindowIsOpen = true;

@@ -14,4 +14,17 @@ public class BattleEvent
     }
 
 
+    public event System.Action ActionSuccessfulEvent;
+    public void InvokeActionSuccessfulEvent()
+    {
+        ActionSuccessfulEvent?.Invoke();
+    }
+
+    public event System.Action<int> ActionFailedEvent;
+    public void InvokeActionFailedEvent(int damage)
+    {
+        ActionFailedEvent?.Invoke(damage);
+    }
+
+
 }

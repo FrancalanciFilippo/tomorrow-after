@@ -14,10 +14,12 @@ public enum ProjectileType
 public class EnemyAttack : MonoBehaviour, IAttack
 {
     public const float CrossArrivalTolerance = 0.1f;
-
+    [SerializeField] private int PTReward = 5;
     [SerializeField] private Projectile projectileData;
     public Projectile ProjectileData => projectileData;
     [SerializeField] private List<Action> actions = new List<Action>();
+    private PlayerCombatant player;
+    private Enemy enemy;
 
     [SerializeField] private EnemyRailFactory enemyRailFactoryPrefab;
     private bool isRunning;
@@ -149,11 +151,14 @@ public class EnemyAttack : MonoBehaviour, IAttack
     private void DamageOpponent()
     {
         Debug.Log("<color=#FF0000><b>AVVERSARIO PRENDE DANNO</b></color>", this);
+        int damage = Calculator.CalculateDamage(enemy.GetAttack(), player.GetDefense());
+        player.TakeDamage(damage);
     }
 
     private void LogSuccessfulInput(InputType type)
     {
         Debug.Log($"<color=#00FF00><b>GIUSTO: {type}</b></color>", this);
+        player.IncreasePT(PTReward);
     }
 
     private IEnumerator AttackCoroutine(ProjectileRail[] rails)
@@ -234,7 +239,11 @@ public class EnemyAttack : MonoBehaviour, IAttack
         }
     }
 
-    private ProjectileRail[] StartEnemyAttack(Enemy attacker, Player target)
+    private ProjectileRail[] StartEnemyAttack(
+        Enemy attacker,
+        PlayerCombatant target,
+        Transform attackerPivot,
+        Transform targetPivot)
     {
         if (enemyRailFactoryPrefab == null)
         {
@@ -242,21 +251,27 @@ public class EnemyAttack : MonoBehaviour, IAttack
             return new ProjectileRail[0];
         }
 
-        if (attacker == null || target == null)
+        if (attacker == null || target == null || attackerPivot == null || targetPivot == null)
         {
-            Debug.LogWarning("L'attacco richiede un Enemy e un Player validi.", this);
+            Debug.LogWarning("L'attacco richiede combattenti e pivot validi.", this);
             return new ProjectileRail[0];
         }
 
+        player = target;
+        enemy = attacker;
         EnemyRailFactory enemyRailFactory = Instantiate(enemyRailFactoryPrefab, transform.position, Quaternion.identity);
         enemyRailFactory.transform.SetParent(transform);
-        enemyRailFactory.setX(attacker.transform, target.transform);
+        enemyRailFactory.setX(attackerPivot, targetPivot);
         ProjectileRail[] rails = enemyRailFactory.BuildRails();
         Destroy(enemyRailFactory.gameObject);
         return rails;
     }
 
-    public void StartAttack(ICombatant attacker, ICombatant defender)
+    public void StartAttack(
+        ICombatant attacker,
+        ICombatant defender,
+        Transform attackerPivot,
+        Transform defenderPivot)
     {
         if (GetRunning())
         {
@@ -265,7 +280,11 @@ public class EnemyAttack : MonoBehaviour, IAttack
         }
 
         SetRunning(true);
-        ProjectileRail[] rails = StartEnemyAttack(attacker as Enemy, defender as Player);
+        ProjectileRail[] rails = StartEnemyAttack(
+            attacker as Enemy,
+            defender as PlayerCombatant,
+            attackerPivot,
+            defenderPivot);
         StartCoroutine(AttackCoroutine(rails));
     }
 

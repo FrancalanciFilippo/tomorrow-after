@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43cde6bd2cea6d241a5506b810e2ee3b, type: 3}
   m_Name: New Projectile
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  DodgeProjectilePrefab: {fileID: 5400872751395408952, guid: a056e698864e8b24f95eca70e541455a, type: 3}
-  ParryProjectilePrefab: {fileID: 6373957974180942872, guid: 3b2dbd7a7caa94e4fb4a5aa90ee947aa, type: 3}
-  NoneProjectilePrefab: {fileID: 394311027459786084, guid: 0b33b7946da36d54087933ba9274f9ef, type: 3}
-  CrossProjectilePrefab: {fileID: 5685609097458042953, guid: 6a8a35f5bfda84449bb3a6465240e33e, type: 3}
+  DodgeProjectilePrefab: {fileID: 2080229785289875986, guid: 18f1cf3676887c8449546f1e0929004d, type: 3}
+  ParryProjectilePrefab: {fileID: 635673493909016878, guid: d36b026104b52c740a6351f51f078d44, type: 3}
+  NoneProjectilePrefab: {fileID: 6202270551638155369, guid: 5e22c018c64ebd74e9cd6ba6bb3d9ae4, type: 3}
+  CrossProjectilePrefab: {fileID: 1222809920918171511, guid: 346a1add3a5c289419314e7b0d0e7c1c, type: 3}
